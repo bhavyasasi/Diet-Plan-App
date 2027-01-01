@@ -1,0 +1,217 @@
+# api call for use register
+
+###
+POST  http://127.0.0.1:8000/user
+Content-Type: application/json
+
+{
+    "first_name": "nanu",
+    "last_name":"k",
+    "username":"nanu123",
+    "email":"nanu@gmail.com",
+    "password":"nanu@123",
+    "phone":9876543212
+}
+
+#-----------------API call for token Authetication:------------------
+# autheticate by use username and password
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username":"anu123",
+    "password":"anu@123"
+
+}
+# autheticate by use username as email  and password of manu
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username": "manu@gmail.com",
+    "password": "manu@123"
+}
+
+
+# autheticate by use username as email and password of nanu
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username": "nanu@gmail.com",
+    "password": "nanu@123"
+}
+#autheticate by use email as username and password
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username":"anu@gmail.com",
+    "password":"anu@123"
+}
+
+ #autheticate by use phone as username and password
+###
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+    "username":9876543210,
+    "password":"anu@123"
+
+}
+
+
+
+#--------------API class for profile create---------------------
+###
+@token =f9d81d664bfc95037de2a48a2075de37d050e3e8
+
+# API call for profile create
+###
+POST http://127.0.0.1:8000/profile
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "gender":"male",
+    "age":25,
+    "weight":60,
+    "height":170,
+    "goal":"weight_gain",
+    "activity_level":"medium"
+}
+
+# API call for profile detail view
+###
+GET http://127.0.0.1:8000/profile/detail/1
+Authorization: Token {{token}}
+
+# op list detail
+
+# api doc for get warning message :
+###
+GET http://127.0.0.1:8000/profile/detail/1
+Authorization: Token a588f6e5c7893e9995d3af4ebfcf10c0b4e5d37c
+
+#api call for profile update:
+
+###
+PUT http://127.0.0.1:8000/profile/detail/1
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+  "id": 1,
+  "gender": "male",
+  "age": 24,
+  "weight": "60.00",
+  "height": "170.00",
+  "profile_pic": null,
+  "goal": "weight_gain",
+  "activity_level": "medium",
+  "BMI": "20.76",
+  "daily_calorie_goal": "2890.88",
+  "created_date": "2026-11-21",
+  "owner": 2
+}
+
+
+# -------------------Food Log-------------------
+# API call for foodlog create 
+###
+POST http://127.0.0.1:8000/food/log
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "title":"Oats",
+    "meal_type":"breakfast",
+    "calorie":"200"
+}
+
+# API call for Food log list
+
+###
+GET http://127.0.0.1:8000/food/log
+Authorization: Token {{token}}
+
+### 
+GET http://127.0.0.1:8000/food/log?filtertype=today
+Authorization: Token {{token}}
+
+###
+GET http://127.0.0.1:8000/food/log?filtertype=yesterday
+Authorization: Token {{token}}
+
+####
+GET http://127.0.0.1:8000/food/log?filtertype=lastweek
+Authorization: Token {{token}}
+
+###
+GET http://127.0.0.1:8000/food/log?start_date=2026-10-10&end_date=2026-11-24
+Authorization: Token {{token}}
+
+
+#Api call for diet plan particular goal :
+
+###
+POST http://127.0.0.1:8000/food/dietplan
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "goal":"weight_loss",
+    "duration":"1",
+    "target_weight":"50"
+}
+
+#API call for daily calorie summary of today
+###
+GET http://127.0.0.1:8000/food/summary?filtertype=today
+Authorization: Token {{token}}
+
+
+#API call for daily calorie summary 
+###
+GET http://127.0.0.1:8000/food/summary?filtertype=yesterday
+Authorization: Token {{token}}
+
+
+#API call for daily calorie summary 
+###
+GET http://127.0.0.1:8000/food/summary?filtertype=lastweek
+Authorization: Token {{token}}
+
+#------------JWT auth-------------------------
+
+###
+@refresh ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTg1Njg0MSwiaWF0IjoxNzk1NzcwNDQxLCJqdGkiOiIyY2RhOWM3NWZmZTA0MDk4YmM4YjE1MGY4ODhhMjg0ZiIsInVzZXJfaWQiOiIyIn0.gk0S2mCf9DyWKwPlRjJCkyhBnVpxEoXr9sxNzp-Z1x0"
+###
+POST http://127.0.0.1:8000/jwt/token
+Content-Type: application/json
+
+{
+    "username": "manu@gmail.com",
+    "password": "manu@123"
+}
+
+#request pass to this view : API call for daily calorie summary of today
+###
+GET http://127.0.0.1:8000/food/summary?filtertype=today
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk1NzcwNzQxLCJpYXQiOjE3OTU3NzA0NDIsImp0aSI6IjRmNTQ5OTU5ZTZlZjQyOTFiMWM5ODQwNTQ2YTVjZWIwIiwidXNlcl9pZCI6IjIifQ.SuTS1c7KAa5Lqgw3uM7tVhHYP8mANg8ECl9g9MvcBxI
+
+# generate new acess token using given refersh token :
+# note : this token has been used as continous refresh token ,
+# by using refresh token we have to generate more acess token to acess
+###
+POST http://127.0.0.1:8000/jwt/refresh/token
+Content-Type: application/json
+
+{
+    "refresh": {{refresh}}
+}
